@@ -3884,15 +3884,13 @@ body.has-event-banner .id-anchor {
 }
 
 .sponsor-spotlight-logo-wrap {
-    height: 68px;
+    height: 78px;
     width: 100%;
-    max-width: 280px;
+    max-width: 300px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #ffffff;
-    border-radius: 10px;
-    padding: 6px 12px;
+    padding: 4px 10px;
 }
 
 .sponsor-spotlight-logo-wrap img {
@@ -3900,13 +3898,6 @@ body.has-event-banner .id-anchor {
     max-width: 100%;
     object-fit: contain;
     display: block;
-}
-
-.sponsor-spotlight-name {
-    font-family: var(--font-heading);
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #334155;
 }
 
 .sponsor-reg-wordmark {
@@ -3959,17 +3950,17 @@ body.has-event-banner .id-anchor {
 }
 
 .sponsor-tile {
-    width: 186px;
+    width: 190px;
     flex-shrink: 0;
     background: #ffffff;
     border: 1px solid var(--border-color);
     border-radius: 14px;
-    padding: 12px 12px 10px;
+    padding: 14px 14px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: center;
+    gap: 10px;
     box-shadow: var(--shadow-sm);
     transition: var(--transition);
 }
@@ -3988,20 +3979,18 @@ body.has-event-banner .id-anchor {
     letter-spacing: 0.06em;
     color: #b91c1c;
     background: #fef2f2;
-    padding: 3px 8px;
+    padding: 3px 9px;
     border-radius: 999px;
     white-space: nowrap;
 }
 
 .sponsor-tile-img {
     width: 100%;
-    height: 68px;
+    height: 76px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4px;
-    background: #ffffff;
-    border-radius: 8px;
+    padding: 2px;
 }
 
 .sponsor-tile-img img {
@@ -4009,15 +3998,6 @@ body.has-event-banner .id-anchor {
     max-height: 100%;
     object-fit: contain;
     display: block;
-}
-
-.sponsor-tile-name {
-    font-family: var(--font-heading);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--text-main);
-    text-align: center;
-    line-height: 1.2;
 }
 
 @keyframes sponsorsScroll {
