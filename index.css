@@ -2948,7 +2948,7 @@ body.has-event-banner .id-anchor {
     align-items: center;
     gap: 20px;
     width: max-content;
-    animation: eventTickerScroll 28s linear infinite;
+    animation: eventTickerScroll 42s linear infinite;
     will-change: transform;
 }
 
@@ -3789,6 +3789,257 @@ body.has-event-banner .id-anchor {
     margin-top: 2px;
 }
 
+/* Sponsors & Partners Showcase */
+.event-sponsors-card {
+    margin-top: 24px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 30px 28px 28px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.sponsors-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.sponsors-eyebrow {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.sponsors-title {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.sponsors-spotlight {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.sponsor-spotlight-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 22px;
+    border-radius: 16px;
+    text-align: center;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.sponsor-spotlight-item.is-title-partner {
+    background: linear-gradient(135deg, #fffdf5 0%, #f0f9ff 100%);
+    border: 2px solid #0284c7;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.1);
+}
+
+.sponsor-spotlight-item.is-reg-partner {
+    background: linear-gradient(135deg, #f8fafc 0%, #fef2f2 100%);
+    border: 1.5px solid #cbd5e1;
+}
+
+.sponsor-spotlight-item.is-reg-partner:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(239, 68, 68, 0.12);
+}
+
+.sponsor-role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.sponsor-role-badge.role-title {
+    background: #0f172a;
+    color: #fde047;
+}
+
+.sponsor-role-badge.role-reg {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--primary);
+}
+
+.sponsor-spotlight-logo-wrap {
+    height: 68px;
+    width: 100%;
+    max-width: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 6px 12px;
+}
+
+.sponsor-spotlight-logo-wrap img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.sponsor-spotlight-name {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.sponsor-reg-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--text-main);
+    min-height: 68px;
+}
+
+.sponsor-reg-wordmark i {
+    color: var(--primary);
+    font-size: 1.35rem;
+}
+
+.sponsor-reg-sub {
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Smooth Rotating Logo Strip */
+.sponsors-marquee {
+    position: relative;
+    overflow: hidden;
+    padding: 6px 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.sponsors-track {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    width: max-content;
+    animation: sponsorsScroll 38s linear infinite;
+    will-change: transform;
+}
+
+.sponsors-marquee:hover .sponsors-track,
+.sponsors-marquee:focus-within .sponsors-track {
+    animation-play-state: paused;
+}
+
+.sponsor-tile {
+    width: 186px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 12px 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.sponsor-tile:hover {
+    border-color: rgba(239, 68, 68, 0.45);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.sponsor-tile-role {
+    font-family: var(--font-heading);
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #b91c1c;
+    background: #fef2f2;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.sponsor-tile-img {
+    width: 100%;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    background: #ffffff;
+    border-radius: 8px;
+}
+
+.sponsor-tile-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.sponsor-tile-name {
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-align: center;
+    line-height: 1.2;
+}
+
+@keyframes sponsorsScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(-50% - 8px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sponsors-track {
+        animation: none !important;
+    }
+    .sponsors-marquee {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
 /* Poster Lightbox Modal */
 .event-poster-modal {
     display: none;
@@ -3971,6 +4222,23 @@ body.has-event-banner .id-anchor {
 
     .bib-days-grid {
         grid-template-columns: 1fr;
+    }
+
+    .event-sponsors-card {
+        padding: 22px 16px;
+    }
+
+    .sponsors-spotlight {
+        grid-template-columns: 1fr;
+    }
+
+    .sponsor-tile {
+        width: 160px;
+        padding: 10px 10px 8px;
+    }
+
+    .sponsor-tile-img {
+        height: 58px;
     }
 }
 
