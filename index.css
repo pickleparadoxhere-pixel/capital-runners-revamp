@@ -2850,6 +2850,741 @@ dialog[open]::backdrop {
     }
 }
 
+/* =========================================
+   Hero Event Announcement Pill
+   ========================================= */
+.hero-event-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 10px 20px;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    color: #f8fafc;
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    transition: var(--transition);
+    max-width: 100%;
+}
+
+.hero-event-pill:hover {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(239, 68, 68, 0.25);
+}
+
+.hero-event-pill strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.hero-event-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--primary);
+    flex-shrink: 0;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    animation: eventPulse 1.8s infinite;
+}
+
+.hero-event-arrow {
+    font-size: 0.8rem;
+    color: #fca5a5;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.hero-event-pill:hover .hero-event-arrow {
+    transform: translateY(2px);
+}
+
+@keyframes eventPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+/* =========================================
+   Featured Event Section (#events)
+   ========================================= */
+.event-section {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    padding: 85px 0;
+    position: relative;
+}
+
+.event-feature-card {
+    display: grid;
+    grid-template-columns: minmax(300px, 410px) 1fr;
+    gap: 0;
+    background: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Left Column: Custom Branded Event Poster */
+.event-poster-wrapper {
+    position: relative;
+    background: #0f172a;
+    display: flex;
+}
+
+.event-poster {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+    aspect-ratio: 3 / 4;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: #0f172a;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    font-family: var(--font-body);
+}
+
+.event-poster-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.event-poster:hover .event-poster-bg {
+    transform: scale(1.03);
+}
+
+.event-poster-scrim-top {
+    position: absolute;
+    inset: 0 0 42% 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.88) 0%,
+        rgba(15, 23, 42, 0.62) 55%,
+        rgba(15, 23, 42, 0) 100%
+    );
+    pointer-events: none;
+}
+
+.event-poster-scrim-bottom {
+    position: absolute;
+    inset: 56% 0 0 0;
+    background: linear-gradient(
+        to top,
+        rgba(15, 23, 42, 0.92) 0%,
+        rgba(15, 23, 42, 0.58) 52%,
+        rgba(15, 23, 42, 0) 100%
+    );
+    pointer-events: none;
+}
+
+.event-poster-top {
+    position: relative;
+    z-index: 2;
+    padding: 20px 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.event-poster-logo-badge {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 6px 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.32);
+    margin-bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.event-poster-logo {
+    height: 40px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.event-poster-eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(241, 245, 249, 0.92);
+    margin-bottom: 4px;
+}
+
+.event-poster-title {
+    font-family: var(--font-heading);
+    font-size: 1.95rem;
+    font-weight: 800;
+    line-height: 1.05;
+    color: #ffffff;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.event-poster-subtitle {
+    font-family: var(--font-heading);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #fca5a5;
+    margin-top: 2px;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.event-poster-distances {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(239, 68, 68, 0.92);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35);
+}
+
+.event-poster-distances .sep {
+    opacity: 0.75;
+}
+
+.event-poster-bottom {
+    position: relative;
+    z-index: 2;
+    padding: 0 18px 20px;
+}
+
+.event-poster-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 12px 10px;
+    background: rgba(15, 23, 42, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.event-poster-strip > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0 4px;
+}
+
+.event-poster-strip > div:last-child {
+    border-right: none;
+}
+
+.strip-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+}
+
+.strip-value {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.event-poster-partner {
+    font-size: 0.76rem;
+    color: #e2e8f0;
+    letter-spacing: 0.02em;
+}
+
+.event-poster-partner strong {
+    color: #fde68a;
+    font-weight: 700;
+}
+
+.event-poster-zoom-hint {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    transition: var(--transition);
+}
+
+.event-poster:hover .event-poster-zoom-hint {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: scale(1.06);
+}
+
+/* Right Column: Event Info & Logistics */
+.event-details {
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+.event-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.event-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-closed {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+.badge-category {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--primary);
+    border: 1px solid rgba(239, 68, 68, 0.22);
+}
+
+.event-heading {
+    font-family: var(--font-heading);
+    font-size: 2.15rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.15;
+    margin-top: -4px;
+}
+
+.event-org-line {
+    font-size: 0.96rem;
+    color: var(--text-muted);
+    margin-top: -10px;
+}
+
+.event-org-line strong {
+    color: var(--text-main);
+}
+
+.event-org-line a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.event-org-line a:hover {
+    color: var(--primary-hover);
+}
+
+/* Countdown Strip */
+.event-countdown {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+}
+
+.countdown-caption {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.countdown-caption i {
+    color: var(--primary);
+}
+
+.countdown-grid {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.countdown-box {
+    min-width: 54px;
+    padding: 6px 10px;
+    background: #0f172a;
+    border-radius: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.countdown-num {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit {
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.countdown-status-pill {
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #065f46;
+    background: #d1fae5;
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.countdown-status-pill.completed {
+    color: #334155;
+    background: #e2e8f0;
+}
+
+/* Logistics Grid */
+.event-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.event-meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.event-meta-item:hover {
+    border-color: rgba(239, 68, 68, 0.35);
+    background: #ffffff;
+}
+
+.event-meta-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.event-meta-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.event-meta-value {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.3;
+}
+
+.event-meta-link {
+    text-decoration: underline;
+    text-decoration-color: rgba(239, 68, 68, 0.45);
+    text-underline-offset: 3px;
+}
+
+.event-meta-link:hover {
+    color: var(--primary);
+}
+
+/* Action Buttons */
+.event-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.event-action-btn {
+    gap: 8px;
+    padding: 11px 18px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.event-strava-btn {
+    background: #fc4c02;
+    color: #ffffff;
+}
+
+.event-strava-btn:hover {
+    background: #e04300;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(252, 76, 2, 0.25);
+}
+
+/* Certificate & Attendance Callout */
+.event-certificate-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #fde68a;
+    border-left: 4px solid #f59e0b;
+    border-radius: 12px;
+}
+
+.certificate-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #f59e0b;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.certificate-copy h4 {
+    font-family: var(--font-heading);
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #78350f;
+    margin-bottom: 4px;
+}
+
+.certificate-copy p {
+    font-size: 0.9rem;
+    color: #78350f;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Poster Lightbox Modal */
+.event-poster-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.event-poster-modal.active {
+    display: flex;
+}
+
+.event-poster-modal-inner {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+}
+
+.event-poster-modal-inner .event-poster {
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    cursor: default;
+    min-height: 0;
+    max-height: 88vh;
+}
+
+.event-poster-modal-inner .event-poster-zoom-hint {
+    display: none;
+}
+
+.event-poster-modal-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.event-poster-modal-close:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 991px) {
+    .event-feature-card {
+        grid-template-columns: 1fr;
+    }
+
+    .event-poster {
+        min-height: 440px;
+        max-height: 520px;
+        aspect-ratio: auto;
+    }
+
+    .event-details {
+        padding: 30px 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-event-pill {
+        font-size: 0.8rem;
+        padding: 8px 14px;
+        margin-top: 20px;
+        gap: 8px;
+    }
+
+    .event-section {
+        padding: 60px 0;
+    }
+
+    .event-poster {
+        min-height: 490px;
+    }
+
+    .event-poster-title {
+        font-size: 1.58rem;
+    }
+
+    .event-poster-logo {
+        height: 36px;
+    }
+
+    .strip-value {
+        font-size: 0.76rem;
+    }
+
+    .event-details {
+        padding: 24px 18px;
+        gap: 16px;
+    }
+
+    .event-heading {
+        font-size: 1.65rem;
+    }
+
+    .event-countdown {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .countdown-box {
+        min-width: 50px;
+        padding: 6px 8px;
+    }
+
+    .event-meta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .event-actions {
+        flex-direction: column;
+    }
+
+    .event-action-btn {
+        width: 100%;
+    }
+
+    .event-poster-modal-close {
+        top: 10px;
+        right: 10px;
+    }
+}
+
+
 
 
 

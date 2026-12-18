@@ -118,7 +118,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (entry.isIntersecting) {
                 const id = entry.target.getAttribute('id') || '';
                 navItems.forEach(item => {
-                    const href = item.getAttribute('href').substring(1);
+                    const rawHref = item.getAttribute('href');
+                    if (!rawHref || !rawHref.startsWith('#')) {
+                        item.classList.remove('active');
+                        return;
+                    }
+                    const href = rawHref.substring(1);
                     if (href === id) {
                         item.classList.add('active');
                     } else {
@@ -532,6 +537,87 @@ document.addEventListener('DOMContentLoaded', () => {
                     vibeResult.style.transform = 'translateY(0)';
                 }, 150);
             });
+        });
+    }
+
+    // Featured Event: IST Countdown & Poster Lightbox
+    const eventCountdown = document.getElementById('event-countdown');
+    if (eventCountdown) {
+        const startTime = new Date(eventCountdown.getAttribute('data-start')).getTime();
+        const endTime = new Date(eventCountdown.getAttribute('data-end')).getTime();
+        const cdDays = document.getElementById('cd-days');
+        const cdHours = document.getElementById('cd-hours');
+        const cdMins = document.getElementById('cd-mins');
+        const cdSecs = document.getElementById('cd-secs');
+        let countdownTimer = null;
+
+        const pad = (n) => String(n).padStart(2, '0');
+
+        const updateCountdown = () => {
+            const now = Date.now();
+            const diff = startTime - now;
+
+            if (diff <= 0) {
+                if (now <= endTime) {
+                    eventCountdown.innerHTML = '<span class="countdown-caption"><i class="fa-solid fa-person-running"></i> Event Status</span><span class="countdown-status-pill">Race Day &middot; See you at Rangmanch!</span>';
+                } else {
+                    eventCountdown.innerHTML = '<span class="countdown-caption"><i class="fa-solid fa-flag-checkered"></i> Event Status</span><span class="countdown-status-pill completed">Event Completed &middot; Download certificate via finish-line QR</span>';
+                    if (countdownTimer) clearInterval(countdownTimer);
+                }
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            if (cdDays) cdDays.textContent = pad(days);
+            if (cdHours) cdHours.textContent = pad(hours);
+            if (cdMins) cdMins.textContent = pad(mins);
+            if (cdSecs) cdSecs.textContent = pad(secs);
+        };
+
+        updateCountdown();
+        countdownTimer = setInterval(updateCountdown, 1000);
+    }
+
+    const posterTrigger = document.getElementById('event-poster-trigger');
+    const posterModal = document.getElementById('event-poster-modal');
+    const posterModalMount = document.getElementById('event-poster-modal-mount');
+    const posterModalClose = document.getElementById('event-poster-modal-close');
+
+    if (posterTrigger && posterModal && posterModalMount && posterModalClose) {
+        const closePosterModal = () => {
+            posterModal.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        posterTrigger.addEventListener('click', () => {
+            if (!posterModalMount.hasChildNodes()) {
+                const clone = posterTrigger.cloneNode(true);
+                clone.removeAttribute('id');
+                clone.removeAttribute('aria-label');
+                clone.setAttribute('aria-hidden', 'false');
+                const div = document.createElement('div');
+                div.className = clone.className;
+                div.innerHTML = clone.innerHTML;
+                posterModalMount.appendChild(div);
+            }
+            posterModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        posterModalClose.addEventListener('click', closePosterModal);
+        posterModal.addEventListener('click', (e) => {
+            if (e.target === posterModal) {
+                closePosterModal();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && posterModal.classList.contains('active')) {
+                closePosterModal();
+            }
         });
     }
 });
