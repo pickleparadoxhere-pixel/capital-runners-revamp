@@ -540,7 +540,36 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Featured Event: IST Countdown & Poster Lightbox
+    // Featured Event: Announcement Ticker Expiry, IST Countdown & Poster Lightbox
+    const eventBar = document.getElementById('event-announcement-bar');
+    const eventBarBadgeText = document.getElementById('event-bar-badge-text');
+    let eventBarTimer = null;
+
+    const syncEventBar = () => {
+        if (!eventBar) return;
+        const now = Date.now();
+        const barStart = new Date(eventBar.getAttribute('data-start')).getTime();
+        const barExpires = new Date(eventBar.getAttribute('data-expires')).getTime();
+
+        if (now >= barExpires) {
+            eventBar.classList.add('is-expired');
+            document.body.classList.remove('has-event-banner');
+            if (eventBarTimer) clearInterval(eventBarTimer);
+            return;
+        }
+
+        eventBar.classList.remove('is-expired');
+        document.body.classList.add('has-event-banner');
+        if (eventBarBadgeText) {
+            eventBarBadgeText.textContent = now >= barStart ? 'Race Day' : 'Upcoming';
+        }
+    };
+
+    if (eventBar) {
+        syncEventBar();
+        eventBarTimer = setInterval(syncEventBar, 15000);
+    }
+
     const eventCountdown = document.getElementById('event-countdown');
     if (eventCountdown) {
         const startTime = new Date(eventCountdown.getAttribute('data-start')).getTime();
