@@ -563,7 +563,51 @@ document.addEventListener('DOMContentLoaded', () => {
         if (eventBarBadgeText) {
             eventBarBadgeText.textContent = now >= barStart ? 'Race Day' : 'Upcoming';
         }
+
+        // Remove BIB Collection item from ticker once Day 2 ends (19 Dec, 8:00 PM IST)
+        const bibTickerEnd = new Date('2026-12-19T20:00:00+05:30').getTime();
+        if (now >= bibTickerEnd) {
+            eventBar.querySelectorAll('.event-bar-bib').forEach(el => {
+                el.style.display = 'none';
+            });
+        }
     };
+
+    const bibDayBoxes = document.querySelectorAll('.bib-day-box');
+    const syncBibBoxes = () => {
+        const now = Date.now();
+        bibDayBoxes.forEach(box => {
+            const start = new Date(box.getAttribute('data-start')).getTime();
+            const end = new Date(box.getAttribute('data-end')).getTime();
+            const statusEl = box.querySelector('.bib-day-status');
+            box.classList.remove('is-ended', 'is-active');
+            if (statusEl) statusEl.className = 'bib-day-status';
+
+            if (now >= end) {
+                box.classList.add('is-ended');
+                if (statusEl) {
+                    statusEl.textContent = 'Ended';
+                    statusEl.classList.add('ended');
+                }
+            } else if (now >= start) {
+                box.classList.add('is-active');
+                if (statusEl) {
+                    statusEl.textContent = 'Open Now';
+                    statusEl.classList.add('live');
+                }
+            } else {
+                if (statusEl) {
+                    statusEl.textContent = 'Upcoming';
+                    statusEl.classList.add('upcoming');
+                }
+            }
+        });
+    };
+
+    if (bibDayBoxes.length) {
+        syncBibBoxes();
+        setInterval(syncBibBoxes, 30000);
+    }
 
     if (eventBar) {
         syncEventBar();

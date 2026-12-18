@@ -3588,6 +3588,207 @@ body.has-event-banner .id-anchor {
     margin: 0;
 }
 
+/* BIB Collection Card */
+.bib-collection-card {
+    margin-top: 24px;
+    background: var(--bg-white);
+    border: 1px solid #fed7aa;
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow-md);
+}
+
+.bib-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.bib-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.bib-header-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25);
+}
+
+.bib-eyebrow {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ea580c;
+    margin-bottom: 2px;
+}
+
+.bib-title {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.15;
+    margin: 0;
+}
+
+.bib-qr-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #ea580c;
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 0.86rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.24);
+}
+
+.bib-qr-pill i {
+    font-size: 1rem;
+}
+
+.bib-days-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.bib-day-box {
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+    border: 1px solid #fed7aa;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.bib-day-box.is-ended {
+    background: #f8fafc;
+    border-color: var(--border-color);
+    opacity: 0.72;
+}
+
+.bib-day-box.is-active {
+    border-color: #ea580c;
+    box-shadow: 0 8px 22px rgba(234, 88, 12, 0.14);
+}
+
+.bib-day-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.bib-day-label {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ea580c;
+}
+
+.bib-day-box.is-ended .bib-day-label {
+    color: var(--text-muted);
+}
+
+.bib-day-status {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    display: none;
+}
+
+.bib-day-status.ended {
+    display: inline-flex;
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.bib-day-status.upcoming {
+    display: inline-flex;
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.bib-day-status.live {
+    display: inline-flex;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.bib-day-date {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bib-day-date i {
+    color: #ea580c;
+    font-size: 1.05rem;
+}
+
+.bib-day-box.is-ended .bib-day-date i {
+    color: var(--text-muted);
+}
+
+.bib-day-venue {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.bib-day-venue a {
+    color: #1e293b;
+    text-decoration: underline;
+    text-decoration-color: rgba(234, 88, 12, 0.5);
+    text-underline-offset: 3px;
+}
+
+.bib-day-venue a:hover {
+    color: #ea580c;
+}
+
+.bib-day-time {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 2px;
+}
+
 /* Poster Lightbox Modal */
 .event-poster-modal {
     display: none;
@@ -3750,6 +3951,26 @@ body.has-event-banner .id-anchor {
     .event-poster-modal-close {
         top: 10px;
         right: 10px;
+    }
+
+    .bib-collection-card {
+        padding: 22px 18px;
+    }
+
+    .bib-title {
+        font-size: 1.35rem;
+    }
+
+    .bib-qr-pill {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        font-size: 0.8rem;
+        padding: 10px 14px;
+    }
+
+    .bib-days-grid {
+        grid-template-columns: 1fr;
     }
 }
 
