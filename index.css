@@ -3451,6 +3451,7 @@ body.has-event-banner .id-anchor {
 }
 
 .cert-qr-frame {
+    display: block;
     background: #ffffff;
     padding: 16px;
     border-radius: 16px;
@@ -3458,6 +3459,13 @@ body.has-event-banner .id-anchor {
     box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
     width: 100%;
     max-width: 224px;
+    transition: var(--transition);
+}
+
+.cert-qr-frame:hover {
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.14);
 }
 
 .cert-qr-img {
@@ -3552,6 +3560,36 @@ body.has-event-banner .id-anchor {
 
 .cert-step-text strong {
     color: #0f172a;
+}
+
+.cert-cta-row {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cert-download-btn {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #ffffff;
+    gap: 9px;
+    padding: 13px 26px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+.cert-download-btn:hover {
+    background: linear-gradient(135deg, #172554 0%, #1d4ed8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.32);
+}
+
+.cert-ext-icon {
+    font-size: 0.78rem;
+    opacity: 0.9;
 }
 
 .badge-category {
@@ -4438,6 +4476,14 @@ body.has-event-banner .id-anchor {
         text-align: left;
         padding: 12px 14px;
         gap: 12px;
+    }
+
+    .cert-cta-row {
+        justify-content: center;
+    }
+
+    .cert-download-btn {
+        width: 100%;
     }
 
     .sponsors-spotlight {
